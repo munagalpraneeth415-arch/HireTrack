@@ -1,6 +1,15 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from "react-router-dom";
+
 import AuthProvider from "./context/AuthProvider";
+
 import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardLayout from "./layouts/DashboardLayout";
+
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -8,6 +17,7 @@ import Dashboard from "./pages/Dashboard";
 function App() {
 
     return (
+
         <BrowserRouter>
 
             <AuthProvider>
@@ -30,13 +40,34 @@ function App() {
                     />
 
                     <Route
-                        path="/dashboard"
                         element={
                             <ProtectedRoute>
-                                <Dashboard />
+                                <DashboardLayout />
                             </ProtectedRoute>
                         }
-                    />
+                    >
+
+                        <Route
+                            path="/dashboard"
+                            element={<Dashboard />}
+                        />
+
+                        <Route
+                            path="/jobs"
+                            element={<h1>Applications - Coming Soon</h1>}
+                        />
+
+                        <Route
+                            path="/jobs/add"
+                            element={<h1>Add Application - Coming Soon</h1>}
+                        />
+
+                        <Route
+                            path="/interviews"
+                            element={<h1>Interviews - Coming Soon</h1>}
+                        />
+
+                    </Route>
 
                     <Route
                         path="*"
@@ -48,6 +79,7 @@ function App() {
             </AuthProvider>
 
         </BrowserRouter>
+
     );
 }
 
