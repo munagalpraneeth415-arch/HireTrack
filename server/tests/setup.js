@@ -3,7 +3,8 @@ const mongoose = require("mongoose");
 
 require("dotenv").config({
     path: path.join(__dirname, "../.env.test"),
-    override: true
+    override: true,
+    quiet: true
 });
 
 const connectTestDB = async () => {
