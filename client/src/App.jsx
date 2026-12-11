@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import {
     BrowserRouter,
     Routes,
@@ -6,74 +7,72 @@ import {
 } from "react-router-dom";
 
 import AuthProvider from "./context/AuthProvider";
-
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
+import Loader from "./components/Loader";
 
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
-import Jobs from "./pages/Jobs";
-import AddJob from "./pages/AddJob";
-import EditJob from "./pages/EditJob";
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Jobs = lazy(() => import("./pages/Jobs"));
+const AddJob = lazy(() => import("./pages/AddJob"));
+const EditJob = lazy(() => import("./pages/EditJob"));
+const Interviews = lazy(() => import("./pages/Interviews"));
 
 function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
-                <Routes>
-
-                    <Route
-                        path="/"
-                        element={<Navigate to="/dashboard" replace />}
-                    />
-
-                    <Route
-                        path="/login"
-                        element={<Login />}
-                    />
-
-                    <Route
-                        path="/register"
-                        element={<Register />}
-                    />
-
-                    <Route
-                        element={
-                            <ProtectedRoute>
-                                <DashboardLayout />
-                            </ProtectedRoute>
-                        }
-                    >
-
+                <Suspense fallback={<Loader />}>
+                    <Routes>
                         <Route
-                            path="/dashboard"
-                            element={<Dashboard />}
+                            path="/"
+                            element={<Navigate to="/dashboard" replace />}
                         />
 
-                        <Route
-                            path="/jobs"
-                            element={<Jobs />}
-                        />
+                        <Route path="/login" element={<Login />} />
+
+                        <Route path="/register" element={<Register />} />
 
                         <Route
-                            path="/jobs/add"
-                            element={<AddJob />}
-                        />
+                            element={
+                                <ProtectedRoute>
+                                    <DashboardLayout />
+                                </ProtectedRoute>
+                            }
+                        >
+                            <Route
+                                path="/dashboard"
+                                element={<Dashboard />}
+                            />
+
+                            <Route
+                                path="/jobs"
+                                element={<Jobs />}
+                            />
+
+                            <Route
+                                path="/jobs/add"
+                                element={<AddJob />}
+                            />
+
+                            <Route
+                                path="/jobs/edit/:id"
+                                element={<EditJob />}
+                            />
+
+                            <Route
+                                path="/interviews"
+                                element={<Interviews />}
+                            />
+                        </Route>
 
                         <Route
-                            path="/jobs/edit/:id"
-                            element={<EditJob />}
+                            path="*"
+                            element={<Navigate to="/dashboard" replace />}
                         />
-
-                    </Route>
-
-                    <Route
-                        path="*"
-                        element={<Navigate to="/dashboard" replace />}
-                    />
-
-                </Routes>
+                    </Routes>
+                </Suspense>
             </AuthProvider>
         </BrowserRouter>
     );
