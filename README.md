@@ -264,7 +264,7 @@ GET /api/jobs?search=developer&status=Applied&jobType=Internship
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/HireTrack.git
+git clone https://github.com/munagalpraneeth415-arch/HireTrack.git
 cd HireTrack
 ```
 
